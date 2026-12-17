@@ -8,7 +8,7 @@
   <meta name="description" content="Детейлинг — детейлинг · Королёв · Юбилейный">
   <title>Детейлинг — детейлинг · Королёв · Юбилейный</title>
   <link rel="stylesheet" href="landing.css?v=20261211">
-  <script src="landing.js?v=20261217-2" defer></script>
+  <script src="landing.js?v=20261217-3" defer></script>
   <link rel="stylesheet" href="kit.css?v=2">
 </head>
 <body id="top">
@@ -64,7 +64,22 @@
     <section class="quote-zone" id="quote" aria-labelledby="quote-title">
       <div class="shell quote-band callback-band">
         <div class="quote-side">
-          <div class="callback-form"><h2 id="quote-title">Онлайн-запись</h2><p class="callback-intro booking-intro">Демо: форму можно попробовать, но данные никуда не отправляются.</p><div class="actions"><button class="button" type="button" id="booking-open" aria-haspopup="dialog" hidden>Попробовать онлайн-запись</button><a class="button button-quiet" href="tel:+79015265875">Позвонить</a><a class="button button-quiet" href="https://t.me/Detailing_Korolev">Telegram</a><a class="button button-quiet" href="https://wa.me/79015265875">Запись в WhatsApp</a><a class="button button-quiet" href="sms:+79015265875">Запись по SMS</a></div></div>
+          <form id="inline-demo" class="callback-form">
+            <h2 id="quote-title">Заказать звонок</h2>
+            <p class="callback-intro">Демонстрационная форма — заявка никуда не отправляется. Используйте тестовые данные.</p>
+            <label for="demo-phone">Ваш телефон *</label>
+            <input id="demo-phone" type="tel" inputmode="tel" placeholder="+7 000 000-00-00" minlength="7" required>
+            <label for="demo-service">Что вас интересует?</label>
+            <select id="demo-service"><option>Нужна консультация</option><option>Полировка кузова</option><option>Химчистка салона</option><option>Мойка Стандарт</option><option>Другая услуга</option></select>
+            <details class="callback-extra"><summary>Добавить имя, автомобиль или комментарий</summary>
+              <label for="demo-name">Имя <span>необязательно</span></label><input id="demo-name">
+              <label for="demo-car">Марка и модель <span>необязательно</span></label><input id="demo-car" placeholder="Например, BMW X5">
+              <label for="demo-comment">Комментарий <span>необязательно</span></label><textarea id="demo-comment" rows="3"></textarea>
+            </details>
+            <button class="button" type="submit">Оставить заявку</button>
+            <p id="demo-status" role="status" aria-live="polite"></p>
+          </form>
+          <div class="actions"><a class="button button-quiet" href="tel:+79015265875">Позвонить</a><a class="button button-quiet" href="https://wa.me/79015265875">Запись в WhatsApp</a><a class="button button-quiet" href="sms:+79015265875">Запись по SMS</a><a class="button button-quiet" href="https://t.me/Detailing_Korolev">Telegram</a></div>
         </div>
       </div>
     </section>
@@ -99,7 +114,7 @@
     <a class="button" href="#quote">Связаться со студией</a>
     <a class="button button-quiet" href="tel:+79015265875" target="_top">Позвонить</a>
   </div>
-  <dialog class="booking-dialog" id="booking-dialog" aria-labelledby="booking-title">
+  <dialog hidden class="booking-dialog" id="booking-dialog" aria-labelledby="booking-title">
     <form class="callback-form" id="booking-demo" method="dialog" autocomplete="off">
       <div class="booking-head"><h3 id="booking-title">Онлайн-запись · демо</h3><button type="button" id="booking-close" aria-label="Закрыть форму">×</button></div>
       <p class="callback-intro">Используйте тестовые данные. Они не отправляются и не сохраняются.</p>

@@ -81,3 +81,6 @@ if (bookingDialog && bookingOpen && typeof bookingDialog.showModal === 'function
   });
   bookingOpen.hidden = false;
 }
+
+const inlineDemo=document.getElementById('inline-demo');
+if(inlineDemo) inlineDemo.addEventListener('submit', event=>{event.preventDefault();inlineDemo.reset();document.getElementById('demo-status').textContent='Демо пройдено. Заявка не отправлена.';});
