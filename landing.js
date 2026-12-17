@@ -64,3 +64,20 @@ document.querySelectorAll('.review-slider').forEach(slider => {
   slider.querySelector('.review-prev').addEventListener('click',()=>move(-1));
   slider.querySelector('.review-next').addEventListener('click',()=>move(1));
 });
+
+const bookingDialog = document.getElementById('booking-dialog');
+const bookingOpen = document.getElementById('booking-open');
+if (bookingDialog && bookingOpen && typeof bookingDialog.showModal === 'function') {
+  const form = document.getElementById('booking-demo');
+  const status = document.getElementById('booking-status');
+  const reset = () => { form.reset(); status.textContent = ''; };
+  bookingOpen.addEventListener('click', () => { reset(); bookingDialog.showModal(); });
+  document.getElementById('booking-close').addEventListener('click', () => bookingDialog.close());
+  bookingDialog.addEventListener('close', () => { reset(); bookingOpen.focus(); });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    form.reset();
+    status.textContent = 'Демо пройдено. Заявка не отправлена.';
+  });
+  bookingOpen.hidden = false;
+}
